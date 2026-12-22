@@ -64,12 +64,12 @@ public class TCP_DH_client {
 
                 System.out.print("Enter message:");
                 message = userentry.readLine();
-                out.println(message);
+                out.println(helpers.encrypt(message, secretKey));
                 if (message.equals("close")) {
                     break;
                 }
                 msg = in.readLine();
-                response = msg;
+                response = helpers.decrypt(msg, secretKey);
                 System.out.println("\nSERVER>" + response);
 
             }

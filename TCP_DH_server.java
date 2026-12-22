@@ -11,7 +11,8 @@ import java.net.Socket;
 import java.security.SecureRandom;
 
 public class TCP_DH_server {
-    public static void listenSocket(Socket link) throws Exception {
+
+    public static void listenSocket(Socket link, String key) throws Exception {
         String msg = null;
         try {
             // read data sent over the socket connection from the client program.
@@ -21,19 +22,19 @@ public class TCP_DH_server {
             PrintWriter out = new PrintWriter(link.getOutputStream(), true);
 
             int numMessages = 0;
-            String message = in.readLine();
+            String message = helpers.decrypt(in.readLine(), key);
 
             while (!message.equals("close")) {
 
                 System.out.println("Message recieved.");
                 numMessages++;
-                out.println("Message " + numMessages + ": " + message);
+                out.println(helpers.encrypt("Message " + numMessages + ": " + message, key));
                 msg = in.readLine();
-                message = msg;
+                message = helpers.decrypt(msg, key);
             }
+
         } catch (IOException e) {
             System.out.println("Message is not recieved");
-
         }
     }
 
@@ -55,6 +56,6 @@ public class TCP_DH_server {
         String key = yb.modPow(xb, q).toString();
         System.out.println("The secret key is: " + key);
         System.out.println("Server has completed the key exchange.");
-        listenSocket(link);
+        listenSocket(link, key);
     }
 }
