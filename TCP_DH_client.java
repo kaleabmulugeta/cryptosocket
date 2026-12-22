@@ -50,5 +50,32 @@ public class TCP_DH_client {
         String secretKey = exchange_key(link);
         System.out.println("The secret key is: " + secretKey);
 
+        try {
+
+            BufferedReader in = new BufferedReader(new InputStreamReader(link.getInputStream()));
+            PrintWriter out = new PrintWriter(link.getOutputStream(), true);
+
+            BufferedReader userentry = new BufferedReader(new InputStreamReader(System.in));
+
+            String response, msg;
+            String message = "";
+
+            while (true) {
+
+                System.out.print("Enter message:");
+                message = userentry.readLine();
+                out.println(message);
+                if (message.equals("close")) {
+                    break;
+                }
+                msg = in.readLine();
+                response = msg;
+                System.out.println("\nSERVER>" + response);
+
+            }
+
+        } catch (IOException e) {
+            System.out.println("Message is not sent.");
+        }
     }
 }
